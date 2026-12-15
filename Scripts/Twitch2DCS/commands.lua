@@ -1,14 +1,10 @@
-local base = _G
+local os = os
+local require = require
+local string = string
+local table = table
+local pairs = pairs
 
-module("twitch.commands")
-
-local os = base.os
-local require = base.require
-local string = base.string
-local table = base.table
-local pairs = base.pairs
-
-local Format = require("twitch.format")
+local Format = require("twitch2dcs.format")
 
 local UPDATE_URL = "https://github.com/rthom91/twitch2dcs/releases/latest"
 

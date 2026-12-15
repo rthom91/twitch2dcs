@@ -1,17 +1,13 @@
-local base = _G
-
-module("twitch.server")
-
-local require = base.require
-local string = base.string
-local tostring = base.tostring
-local table = base.table
-local ipairs = base.ipairs
-local pcall = base.pcall
+local require = require
+local string = string
+local tostring = tostring
+local table = table
+local ipairs = ipairs
+local pcall = pcall
 
 local socket = require("socket")
-local tracer = require("twitch.tracer")
-local irc = require("twitch.irc")
+local tracer = require("twitch2dcs.tracer")
+local irc = require("twitch2dcs.irc")
 
 local Server = {
 	isConnected = false,
@@ -23,7 +19,7 @@ local Server = {
 local Server_mt = { __index = Server }
 
 function Server:new()
-	local server = base.setmetatable({}, Server_mt)
+	local server = setmetatable({}, Server_mt)
 	server.recvBuf = ""
 	server.commandHandlers = {}
 	server.isConnected = false

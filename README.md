@@ -27,7 +27,7 @@ For content creators of DCS World who fly in VR to interact with their audience 
 
 ### Install / Update
 1. Go to C:/Users/ _username_ /Saved Games/DCS
-2. Remove old Twitch2DCS files from inside "/Mods/Tech" and "/Scripts" folders if any exist. *Recommended* 
+2. Remove old Twitch2DCS files from inside "/Mods/" and "/Scripts/" folders if any exist. *Recommended* 
 3. Extract downloaded release zip, copy then paste both "Mods" and "Scripts" folders inside Saved Games/DCS/
 4. Launch DCS World, go to Options, Special, Twitch2DCS, follow step-up instructions.
 

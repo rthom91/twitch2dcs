@@ -1,17 +1,13 @@
-local base = _G
+local os = os
+local require = require
 
-module("twitch.session")
-
-local os = base.os
-local require = base.require
-
-local Format = require("twitch.format")
+local Format = require("twitch2dcs.format")
 
 local Session = {}
 local Session_mt = { __index = Session }
 
 function Session:new(config, tracer)
-	local self = base.setmetatable({}, Session_mt)
+	local self = setmetatable({}, Session_mt)
 
 	self.config = config
 	self.tracer = tracer
@@ -165,7 +161,7 @@ function Session:markVerified()
 	end
 
 	if client.ui then
-		client.ui:addMessage(Format.systemMessage("Connected. Credentials verified."))
+		client.ui:addMessage(Format.systemMessage("Connected."))
 	end
 
 	self.credentialsVerified = true

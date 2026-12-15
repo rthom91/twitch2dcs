@@ -1,13 +1,9 @@
-local base = _G
+local os = os
+local require = require
+local string = string
+local tonumber = tonumber
 
-module("twitch.handlers")
-
-local os = base.os
-local require = base.require
-local string = base.string
-local tonumber = base.tonumber
-
-local Format = require("twitch.format")
+local Format = require("twitch2dcs.format")
 
 local Handlers = {}
 

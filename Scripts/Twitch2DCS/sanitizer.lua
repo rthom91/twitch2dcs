@@ -1,14 +1,10 @@
-local base = _G
+local require = require
+local string = string
+local table = table
+local pairs = pairs
+local ipairs = ipairs
 
-module("twitch.sanitizer")
-
-local require = base.require
-local string = base.string
-local table = base.table
-local pairs = base.pairs
-local ipairs = base.ipairs
-
-local emojis = require("twitch.emojis")
+local emojis = require("twitch2dcs.emojis")
 
 local emojiKeys = {}
 for k in pairs(emojis) do
@@ -26,6 +22,25 @@ end
 
 local function isSkinTone(b1, b2, b3, b4)
 	return b1 == 0xF0 and b2 == 0x9F and b3 == 0x8F and b4 >= 0xBB and b4 <= 0xBF
+end
+
+local function foldPunctuation(b1, b2, b3)
+	if b1 ~= 0xE2 or b2 ~= 0x80 then
+		return nil
+	end
+	if b3 == 0x98 or b3 == 0x99 then
+		return "'"
+	end
+	if b3 == 0x9C or b3 == 0x9D then
+		return '"'
+	end
+	if b3 == 0x93 or b3 == 0x94 then
+		return "-"
+	end
+	if b3 == 0xA6 then
+		return "..."
+	end
+	return nil
 end
 
 local function skipModifiers(text, i, len)
@@ -104,11 +119,13 @@ local function sanitizeMessage(text)
 
 					if isVariationSelector(b1, b2, b3) or isZWJ(b1, b2, b3) then
 						i = i + 3
-					elseif b1 == 0xE2 then
-						result = result .. ":emoji:"
-						i = i + 3
 					else
-						result = result .. string.sub(text, i, i + 2)
+						local folded = foldPunctuation(b1, b2, b3)
+						if folded then
+							result = result .. folded
+						else
+							result = result .. string.sub(text, i, i + 2)
+						end
 						i = i + 3
 					end
 				else

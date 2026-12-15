@@ -1,17 +1,13 @@
-local base = _G
-
-module("twitch.roster")
-
-local os = base.os
-local string = base.string
-local table = base.table
-local pairs = base.pairs
+local os = os
+local string = string
+local table = table
+local pairs = pairs
 
 local Roster = {}
 local Roster_mt = { __index = Roster }
 
 function Roster:new()
-	local roster = base.setmetatable({}, Roster_mt)
+	local roster = setmetatable({}, Roster_mt)
 	roster.username = nil
 	roster:reset()
 	return roster

@@ -1,32 +1,28 @@
-local base = _G
+local os = os
+local io = io
+local require = require
+local string = string
+local tostring = tostring
+local math = math
+local table = table
+local pairs = pairs
+local ipairs = ipairs
 
-module("twitch.client")
-
-local os = base.os
-local io = base.io
-local require = base.require
-local string = base.string
-local tostring = base.tostring
-local math = base.math
-local table = base.table
-local pairs = base.pairs
-local ipairs = base.ipairs
-
-local Server = require("twitch.server")
-local UI = require("twitch.ui")
-local Handlers = require("twitch.handlers")
-local Commands = require("twitch.commands")
-local Format = require("twitch.format")
-local Roster = require("twitch.roster")
-local Skins = require("twitch.skins")
-local Update = require("twitch.update")
+local Server = require("twitch2dcs.server")
+local UI = require("twitch2dcs.ui")
+local Handlers = require("twitch2dcs.handlers")
+local Commands = require("twitch2dcs.commands")
+local Format = require("twitch2dcs.format")
+local Roster = require("twitch2dcs.roster")
+local Skins = require("twitch2dcs.skins")
+local Update = require("twitch2dcs.update")
 local lfs = require("lfs")
 
 local TwitchClient = {}
 local TwitchClient_mt = { __index = TwitchClient }
 
 function TwitchClient:new(config, session, tracer)
-	local self = base.setmetatable({}, TwitchClient_mt)
+	local self = setmetatable({}, TwitchClient_mt)
 
 	self.config = config
 	self.session = session
@@ -63,7 +59,7 @@ function TwitchClient:new(config, session, tracer)
 		self.chatLog:flush()
 	end
 
-	local ok, uiErr = base.pcall(function()
+	local ok, uiErr = pcall(function()
 		self.ui = UI:new(config)
 		self.ui.lockUIPosition = config:getLockUIPosition()
 	end)

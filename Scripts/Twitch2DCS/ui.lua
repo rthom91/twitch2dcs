@@ -1,14 +1,10 @@
-local base = _G
-
-module("twitch.ui")
-
-local require = base.require
-local string = base.string
-local tostring = base.tostring
-local math = base.math
-local table = base.table
-local pairs = base.pairs
-local ipairs = base.ipairs
+local require = require
+local string = string
+local tostring = tostring
+local math = math
+local table = table
+local pairs = pairs
+local ipairs = ipairs
 
 local os = require("os")
 local lfs = require("lfs")
@@ -19,8 +15,8 @@ local DialogLoader = require("DialogLoader")
 local EditBox = require("EditBox")
 local Input = require("Input")
 
-local tracer = require("twitch.tracer")
-local Sanitizer = require("twitch.sanitizer")
+local tracer = require("twitch2dcs.tracer")
+local Sanitizer = require("twitch2dcs.sanitizer")
 
 local MAX_DISPLAYED_MESSAGES = 150
 local MAX_MESSAGE_LENGTH = 500	-- Enforced by Twitch
@@ -144,7 +140,7 @@ function UI:_applyTransparentSkin()
 end
 
 function UI:new(config)
-	local ui = base.setmetatable({}, UI_mt)
+	local ui = setmetatable({}, UI_mt)
 	ui.config = config
 
 	local position = ui.config:getPosition()
@@ -153,7 +149,7 @@ function UI:new(config)
 
 	local cdata = cdata or {}
 
-	ui.window = DialogLoader.spawnDialogFromFile(lfs.writedir() .. "Scripts\\dialogs\\TwitchChat.dlg", cdata)
+	ui.window = DialogLoader.spawnDialogFromFile(lfs.writedir() .. "Scripts\\Twitch2DCS\\dialogs\\TwitchChat.dlg", cdata)
 	ui.box = ui.window.Box
 	ui.btnMail = ui.window.btnMail
 	ui.pNoVisible = ui.window.pNoVisible

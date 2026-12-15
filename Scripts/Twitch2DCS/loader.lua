@@ -1,22 +1,24 @@
 local status, err = pcall(function()
 
-	local base = _G
-
-	package.path = package.path .. ";.\\LuaSocket\\?.lua;" .. '.\\Scripts\\?.lua;' .. '.\\Scripts\\UI\\?.lua;' .. lfs.writedir() .. 'Scripts\\?.lua;'
+	package.path = package.path
+		.. ";.\\LuaSocket\\?.lua;"
+		.. ".\\Scripts\\?.lua;"
+		.. ".\\Scripts\\UI\\?.lua;"
+		.. lfs.writedir() .. "Scripts\\?.lua;"
 	package.cpath = package.cpath .. ";.\\LuaSocket\\?.dll;"
 
-	local os = base.os
-	local require = base.require
-	local tostring = base.tostring
+	local os = os
+	local require = require
+	local tostring = tostring
 
 	local net = require("net")
 	local MsgWindow = require("MsgWindow")
 	local lfs = require("lfs")
 
-	local Config = require("twitch.config")
-	local tracer = require("twitch.tracer")
-	local Session = require("twitch.session")
-	local TwitchClient = require("twitch.client")
+	local Config = require("twitch2dcs.config")
+	local tracer = require("twitch2dcs.tracer")
+	local Session = require("twitch2dcs.session")
+	local TwitchClient = require("twitch2dcs.client")
 
 	local client = nil
 	local config = Config:new()
@@ -79,5 +81,5 @@ end)
 
 if err then
 	net.log("Twitch2DCS failed to load: " .. tostring(err))
-	MsgWindow.warning(tostring(err), "Twitch2DCS Failure"):show()
+	MsgWindow.warning(tostring(err), "Twitch2DCS failure"):show()
 end

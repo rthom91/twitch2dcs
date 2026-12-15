@@ -1,19 +1,15 @@
-local base = _G
+local os = os
+local io = io
+local require = require
+local string = string
+local tostring = tostring
+local tonumber = tonumber
+local pcall = pcall
 
-module("twitch.update")
-
-local os = base.os
-local io = base.io
-local require = base.require
-local string = base.string
-local tostring = base.tostring
-local tonumber = base.tonumber
-local pcall = base.pcall
-
-local Format = require("twitch.format")
+local Format = require("twitch2dcs.format")
 local lfs = require("lfs")
 
-local CURRENT_VERSION = "2.2.1"
+local CURRENT_VERSION = "2.3.0"
 local RELEASES_URL = "https://api.github.com/repos/rthom91/twitch2dcs/releases/latest"
 local CHECK_DELAY = 10
 
@@ -84,13 +80,12 @@ local function extractTag(body)
 	return nil
 end
 
-local function fetchViaPopen()
+local function fetchViaPopen(curl)
 	local popen = io and io.popen
 	if not popen then
 		return nil
 	end
-
-	local cmd = "curl.exe -sS --max-time 3 -A Twitch2DCS " .. quote(RELEASES_URL)
+	local cmd = curl .. " -sS --max-time 3 -A Twitch2DCS " .. quote(RELEASES_URL)
 	local pipe = popen(cmd)
 	if not pipe then
 		return nil
@@ -100,37 +95,42 @@ local function fetchViaPopen()
 	return extractTag(body)
 end
 
-local function fetchViaExecute()
+local function fetchViaExecute(curl)
 	if not os.execute then
 		return nil
 	end
-
 	local path = outputPath()
 	deleteFile(path)
-
-	local cmd = "cmd /C curl.exe -sS --max-time 3 -A Twitch2DCS "
+	local cmd = "cmd /C " .. curl .. " -sS --max-time 3 -A Twitch2DCS "
 		.. quote(RELEASES_URL)
 		.. " > "
 		.. quote(path)
 		.. " 2>nul"
-
 	os.execute(cmd)
-
 	local body = readFile(path)
 	deleteFile(path)
 	return extractTag(body)
 end
 
 local function fetchLatestTag()
-	local tag = fetchViaPopen()
+	local tag = fetchViaPopen("curl.exe")
 	if tag then
 		return tag
 	end
-	return fetchViaExecute()
+	tag = fetchViaExecute("curl.exe")
+	if tag then
+		return tag
+	end
+	-- Linux
+	tag = fetchViaPopen("curl")
+	if tag then
+		return tag
+	end
+	return fetchViaExecute("curl")
 end
 
 function Update:new(client, tracer)
-	local self = base.setmetatable({}, Update_mt)
+	local self = setmetatable({}, Update_mt)
 	self.client = client
 	self.tracer = tracer
 	self.startedAt = os.time()

@@ -1,9 +1,5 @@
-local base = _G
-
-module("twitch.irc")
-
-local string = base.string
-local table = base.table
+local string = string
+local table = table
 
 local TAG_UNESCAPE = {
 	[":"] = ";",

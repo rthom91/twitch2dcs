@@ -1,38 +1,38 @@
 local emojis = {
 	-- 3-BYTE
-	["™"] = ":trademark:", ["€"] = ":euro:", ["₹"] = ":rupee:", ["≠"] = ":not-equal:", ["≈"] = ":approximate:",
-	["≤"] = ":leq:", ["≥"] = ":geq:", ["∞"] = ":infinity:", ["√"] = ":squareroot:", ["∑"] = ":sum:",
-	["♥"] = ":hearts:", ["♦"] = ":diamonds:", ["♠"] = ":spades:", ["★"] = ":star:", ["☆"] = ":star:",
-	["→"] = ":arrow_right:", ["←"] = ":arrow_left:", ["↑"] = ":arrow_up:", ["↓"] = ":arrow_down:", ["↔"] = ":arrow_leftright:",
-	["•"] = ":bulletpoint:", ["♪"] = ":music:", ["♫"] = ":music:", ["⇒"] = ":implies:", ["✓"] = ":checkmark:",
-	["✔"] = ":checkmark:", ["✕"] = ":x:", ["✖"] = ":x:", ["❌"] = ":x:", ["✅"] = ":white_check_mark:",
-	["☑"] = ":ballot_box_with_check:", ["⚠"] = ":warning:", ["❗"] = ":exclamation:", ["❓"] = ":question:", ["✨"] = ":sparkles:",
-	["⭐"] = ":star:", ["⚡"] = ":zap:", ["☀"] = ":sun:", ["☁"] = ":cloud:", ["❄"] = ":snowflake:",
-	["☂"] = ":umbrella:", ["❤"] = ":heart:", ["❎"] = ":negative_squared_cross_mark:", ["➕"] = ":heavy_plus_sign:", ["➖"] = ":heavy_minus_sign:",
-	["➗"] = ":heavy_division_sign:", ["➰"] = ":curly_loop:", ["➿"] = ":double_curly_loop:",
+	["₹"] = ":rupee:", ["➕"] = ":heavy_plus_sign:", ["➖"] = ":heavy_minus_sign:", ["➗"] = ":heavy_division_sign:",
+	["➰"] = ":curly_loop:", ["➿"] = ":double_curly_loop:",
+	["❎"] = ":negative_squared_cross_mark:", ["✨"] = ":sparkles:", ["⭐"] = ":star:", ["⏰"] = ":alarm_clock:",
+	["❓"] = ":question:", ["⏳"] = ":hourglass_flowing_sand:",
 
 	-- 4-BYTE
 	-- FACES
 	["😀"] = ":grinning:", ["😃"] = ":smiley:", ["😄"] = ":smile:", ["😁"] = ":grin:", ["😆"] = ":laughing:",
 	["😅"] = ":sweat_smile:", ["😂"] = ":joy:", ["🤣"] = ":rofl:", ["🥲"] = ":smiling_face_with_tear:", ["🥹"] = ":face_holding_back_tears:",
 	["😊"] = ":blush:", ["😇"] = ":innocent:", ["🙂"] = ":slight_smile:", ["🙃"] = ":upside_down:", ["😉"] = ":wink:",
-	["😌"] = ":relieved:", ["😍"] = ":heart_eyes:", ["🥰"] = ":smiling_face_with_hearts:", ["😘"] = ":kissing_heart:", ["😗"] = ":kissing:",
+	["😌"] = ":relieved:", ["😍"] = ":heart_eyes:", ["🥰"] = ":smiling_face_with_3_hearts:", ["😘"] = ":kissing_heart:", ["😗"] = ":kissing:",
 	["😙"] = ":kissing_smiling_eyes:", ["😚"] = ":kissing_closed_eyes:", ["😋"] = ":yum:", ["😛"] = ":stuck_out_tongue:", ["😜"] = ":stuck_out_tongue_winking_eye:",
-	["🤪"] = ":zany_face:", ["😝"] = ":stuck_out_tongue_closed_eyes:", ["🤗"] = ":hugging:", ["🥳"] = ":partying:", ["😎"] = ":sunglasses:",
+	["🤪"] = ":zany_face:", ["😝"] = ":stuck_out_tongue_closed_eyes:", ["🤗"] = ":hugging_face:", ["🥳"] = ":partying_face:", ["😎"] = ":sunglasses:",
 	["🤩"] = ":star_struck:", ["🥸"] = ":disguised_face:", ["😏"] = ":smirk:", ["😐"] = ":neutral_face:", ["😑"] = ":expressionless:",
 	["😶"] = ":no_mouth:", ["😒"] = ":unamused:", ["🙄"] = ":roll_eyes:", ["😬"] = ":grimacing:", ["😕"] = ":confused:",
-	["😟"] = ":worried:", ["🙁"] = ":slightly_frowning:", ["☹️"] = ":frowning:", ["😮"] = ":open_mouth:", ["😯"] = ":hushed:",
-	["😲"] = ":astonished:", ["😳"] = ":flushed:", ["🥺"] = ":pleading:", ["😢"] = ":cry:", ["😭"] = ":sob:",
+	["😟"] = ":worried:", ["🙁"] = ":slightly_frowning:", ["😮"] = ":open_mouth:", ["😯"] = ":hushed:",
+	["😲"] = ":astonished:", ["😳"] = ":flushed:", ["🥺"] = ":pleading_face:", ["😢"] = ":cry:", ["😭"] = ":sob:",
 	["😱"] = ":scream:", ["😖"] = ":confounded:", ["😣"] = ":persevere:", ["😞"] = ":disappointed:", ["😓"] = ":sweat:",
 	["😩"] = ":weary:", ["😫"] = ":tired_face:", ["🥱"] = ":yawning:", ["😤"] = ":triumph:", ["😡"] = ":rage:",
 	["😠"] = ":angry:", ["🤑"] = ":money_mouth_face:", ["🤢"] = ":nauseated_face:", ["😴"] = ":sleeping:", ["🤤"] = ":drooling_face:",
-	["🤮"] = ":face_vomiting:", ["🤯"] = ":exploding_head:", ["🤠"] = ":cowboy_hat_face:", ["😈"] = ":smiling_face_with_horns:", ["👿"] = ":angry_face_with_horns:",
+	["🤮"] = ":face_vomiting:", ["🤯"] = ":exploding_head:", ["🤠"] = ":cowboy_hat_face:", ["😈"] = ":smiling_imp:", ["👿"] = ":imp:",
 	["🤓"] = ":nerd_face:", ["🧐"] = ":face_with_monocle:", ["🤫"] = ":shushing_face:", ["🤬"] = ":face_with_symbols_on_mouth:", ["😨"] = ":fearful:",
-	["😰"] = ":cold_sweat:", ["😥"] = ":disappointed_relieved:", ["🤭"] = ":face_with_hand_over_mouth:", ["🤔"] = ":thinking:", ["🤐"] = ":zipper_mouth_face:",
+	["😰"] = ":cold_sweat:", ["😥"] = ":disappointed_relieved:", ["🤭"] = ":face_with_hand_over_mouth:", ["🤔"] = ":thinking:", ["🤐"] = ":zipper_mouth:",
 	["🤨"] = ":face_with_raised_eyebrow:", ["🫠"] = ":melting_face:", ["🫢"] = ":face_with_open_eyes_and_hand_over_mouth:", ["🫣"] = ":face_with_peeking_eye:", ["🫡"] = ":saluting_face:",
 	["🫥"] = ":dotted_line_face:", ["🫤"] = ":face_with_diagonal_mouth:", ["🥴"] = ":woozy_face:", ["😵"] = ":dizzy_face:", ["😷"] = ":mask:",
 	["🤒"] = ":face_with_thermometer:", ["🤕"] = ":face_with_head_bandage:", ["🤧"] = ":sneezing_face:", ["🥵"] = ":hot_face:", ["🥶"] = ":cold_face:",
 	["🤡"] = ":clown_face:", ["🤥"] = ":lying_face:", ["😔"] = ":pensive:", ["😪"] = ":sleepy:",
+	["💀"] = ":skull:",
+
+	-- PEOPLE
+	["👤"] = ":bust_in_silhouette:", ["👥"] = ":busts_in_silhouette:", ["🗣️"] = ":speaking_head:", ["💪"] = ":muscle:",
+	["👶"] = ":baby:", ["🧒"] = ":child:", ["👦"] = ":boy:", ["👧"] = ":girl:", ["🧑"] = ":adult:",
+	["👨"] = ":man:", ["👩"] = ":woman:", ["🧓"] = ":old_adult:", ["👴"] = ":old_man:", ["👵"] = ":old_woman:",
 
 	-- ANIMALS
 	["🐶"] = ":dog:", ["🐱"] = ":cat:", ["🐍"] = ":snake:", ["🐐"] = ":goat:",
@@ -49,10 +49,14 @@ local emojis = {
 	["🧡"] = ":orange_heart:", ["💛"] = ":yellow_heart:", ["💚"] = ":green_heart:", ["💙"] = ":blue_heart:", ["💜"] = ":purple_heart:",
 	["🖤"] = ":black_heart:", ["🤍"] = ":white_heart:", ["💔"] = ":broken_heart:", ["💕"] = ":two_hearts:", ["💞"] = ":revolving_hearts:",
 	["💓"] = ":heartbeat:", ["💗"] = ":heartpulse:", ["💖"] = ":sparkling_heart:", ["💘"] = ":cupid:", ["💝"] = ":gift_heart:",
-	["💯"] = ":100:", ["🔥"] = ":fire:", ["🍎"] = ":apple:", ["💎"] = ":gem:", ["🌟"] = ":star2:",
+	["💯"] = ":100:", ["🔥"] = ":fire:", ["🍎"] = ":apple:", ["💎"] = ":gem:", ["🌟"] = ":star2:", ["👀"] = ":eyes:",
+
+	-- OBJECTS
+	["🌈"] = ":rainbow:", ["💰"] = ":moneybag:", ["👑"] = ":crown:", ["🎨"] = ":art:",
+	["🎮"] = ":xbox_roller:", ["🚁"] = ":helicopter:", ["💬"] = ":speech_balloon:", ["🎵"] = ":musical_note:",
 
 	-- 5-BYTE / 6-BYTE
-	["©️"] = ":copyright:", ["®️"] = ":registered:", ["✔️"] = ":checkmark:", ["❌️"] = ":x:", ["☑️"] = ":ballot_box_with_check:",
+	["✔️"] = ":checkmark:", ["❌️"] = ":x:", ["☑️"] = ":ballot_box_with_check:",
 	["⚠️"] = ":warning:", ["✳️"] = ":eight_spoked_asterisk:", ["✴️"] = ":eight_pointed_star:", ["❇️"] = ":sparkle:", ["‼️"] = ":bangbang:",
 	["⁉️"] = ":interrobang:", ["❤️"] = ":heart:", ["❣️"] = ":heart_exclamation:", ["✒️"] = ":black_nib:", ["✏️"] = ":pencil2:",
 	["✍️"] = ":writing_hand:", ["☀️"] = ":sunny:", ["☁️"] = ":cloud:", ["☂️"] = ":umbrella:", ["☃️"] = ":snowman:",
@@ -63,6 +67,7 @@ local emojis = {
 	["0️⃣"] = ":zero:", ["1️⃣"] = ":one:", ["2️⃣"] = ":two:", ["3️⃣"] = ":three:", ["4️⃣"] = ":four:",
 	["5️⃣"] = ":five:", ["6️⃣"] = ":six:", ["7️⃣"] = ":seven:", ["8️⃣"] = ":eight:", ["9️⃣"] = ":nine:",
 	["🔟"] = ":ten:", ["#️⃣"] = ":hash:", ["*️⃣"] = ":asterisk:",
+	["🎙️"] = ":studio_microphone:", ["🖋️"] = ":fountain_pen:",
 
 	-- MULTI-BYTE
 	["😶‍🌫️"] = ":face_in_clouds:", ["😮‍💨"] = ":face_exhaling:", ["😵‍💫"] = ":face_with_spiral_eyes:",

@@ -1,9 +1,5 @@
-local base = _G
-
-module("twitch.format")
-
-local string = base.string
-local tonumber = base.tonumber
+local string = string
+local tonumber = tonumber
 
 local SYSTEM_PREFIX = ">> [SYSTEM] "
 local NOTIF_PREFIX = ">> [NOTIF] "

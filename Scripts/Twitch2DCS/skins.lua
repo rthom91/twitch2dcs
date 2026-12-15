@@ -1,11 +1,7 @@
-local base = _G
-
-module("twitch.skins")
-
-local string = base.string
-local math = base.math
-local table = base.table
-local ipairs = base.ipairs
+local string = string
+local math = math
+local table = table
+local ipairs = ipairs
 
 local Skins = {}
 local Skins_mt = { __index = Skins }
@@ -53,7 +49,7 @@ local function rgbToHex(rgb)
 end
 
 function Skins:new(config, ui)
-	local skins = base.setmetatable({}, Skins_mt)
+	local skins = setmetatable({}, Skins_mt)
 	skins.config = config
 	skins.ui = ui
 	skins:reset()

@@ -1,12 +1,8 @@
-local base = _G
-
-module("twitch.config")
-
-local require = base.require
-local string = base.string
-local table = base.table
-local math = base.math
-local type = base.type
+local require = require
+local string = string
+local table = table
+local math = math
+local type = type
 
 local OptionsData = require("Options.Data")
 local lfs = require("lfs")
@@ -32,7 +28,7 @@ local function savePosition()
 end
 
 function Config:new()
-	local config = base.setmetatable({}, Config_mt)
+	local config = setmetatable({}, Config_mt)
 	loadPosition()
 	return config
 end

@@ -1,11 +1,7 @@
-local base = _G
-
-module("twitch.tracer")
-
-local os = base.os
-local io = base.io
-local require = base.require
-local string = base.string
+local os = os
+local io = io
+local require = require
+local string = string
 local lfs = require("lfs")
 
 local Tracer = {}
@@ -19,7 +15,7 @@ local function getInstance()
 		local filename = "Twitch2DCS-mod-log.txt"
 		local fullPath = logDir .. filename
 
-		_instance = base.setmetatable({}, Tracer_mt)
+		_instance = setmetatable({}, Tracer_mt)
 		_instance.file = io.open(fullPath, "w")
 
 		if _instance.file then
