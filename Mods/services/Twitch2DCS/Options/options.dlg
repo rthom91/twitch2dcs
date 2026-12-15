@@ -763,49 +763,6 @@ dialog = {
 					},
 					["type"] = "ComboList",
 				},
-				["hideShowHotkeyLabel"] = {
-					["params"] = {
-						["bounds"] = {
-							["h"] = 20,
-							["w"] = 120,
-							["x"] = 60,
-							["y"] = 670,
-						},
-						["enabled"] = true,
-						["text"] = "$TWITCH2DCS_MODESHOTKEY",
-						["tooltip"] = "",
-						["visible"] = true,
-						["zindex"] = 0,
-					},
-					["skin"] = {
-						["params"] = {
-							["name"] = "staticOptionsCaptionSkin",
-						},
-					},
-					["type"] = "Static",
-				},
-				["hideShowHotkeyComboList"] = {
-					["params"] = {
-						["bounds"] = {
-							["h"] = 25,
-							["w"] = 120,
-							["x"] = 190,
-							["y"] = 670,
-						},
-						["enabled"] = true,
-						["tabOrder"] = 0,
-						["text"] = "Ctrl+Shift+.",
-						["tooltip"] = "",
-						["visible"] = true,
-						["zindex"] = 0,
-					},
-					["skin"] = {
-						["params"] = {
-							["name"] = "comboListSkin_options",
-						},
-					},
-					["type"] = "ComboList",
-				},
 				["setupHint1"] = {
 					["params"] = {
 						["bounds"] = {

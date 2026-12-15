@@ -20,7 +20,6 @@ cdata = {
 	TWITCH2DCS_COLOR_SELECTION = _("Color selection"),
 	TWITCH2DCS_FONTSIZE = _("Font size (10-18px)"),
 	TWITCH2DCS_HIDE_INACTIVE_TIMER = _("Inactivity hide timer"),
-	TWITCH2DCS_MODESHOTKEY = _("Mode switch hotkey"),
 	TWITCH2DCS_SETUPHINT_1 = _("Step 1: Go to TwitchTokenGenerator.com"),
 	TWITCH2DCS_SETUPHINT_2 = _("Step 2: Click 'Custom Scope Token'"),
 	TWITCH2DCS_SETUPHINT_3 = _("Step 3: Scroll down, click 'Select All'"),

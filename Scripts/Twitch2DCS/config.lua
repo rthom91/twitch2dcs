@@ -69,7 +69,6 @@ end
 function Config:isEnabled() return self:getOption("isEnabled") end
 function Config:getFontSize() return self:getOption("fontSize") end
 function Config:getLockUIPosition() return self:getOption("lockUIPosition") end
-function Config:getHideShowHotkey() return self:getOption("hideShowHotkey") end
 function Config:getHideInactiveTimer() return self:getOption("hideInactiveTimer") or 0 end
 
 -- Display

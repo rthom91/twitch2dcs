@@ -16,6 +16,9 @@ declare_plugin("Twitch2DCS",
 			allow_in_simulation = true;
 		},
 	},
+	InputProfiles = {
+		["Twitch2DCS"] = current_mod_path .. '/Input/',
+	},
 })
 
 plugin_done()

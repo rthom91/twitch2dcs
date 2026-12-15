@@ -51,6 +51,9 @@ local status, err = pcall(function()
 					if client.ui then
 						client.ui:checkSettingChanges()
 						client.ui:checkInactivity()
+						if client.ui.refreshHotkey then
+							client.ui.refreshHotkey()
+						end
 					end
 
 					session:tick(now)

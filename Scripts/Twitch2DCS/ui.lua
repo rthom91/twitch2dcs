@@ -53,7 +53,6 @@ local UI = {
 
 	lastActivityTime = 0,
 	lastHideTimer = 0,
-	lastHotkey = nil,
 	lastLockPosition = false,
 	lastShowViewerCount = nil,
 	lastColorMode = nil,
@@ -176,15 +175,6 @@ function UI:new(config)
 		ui:onMouseWheel(clicks)
 	end)
 
-	ui.hotkeyCallback = function()
-		ui:nextMode()
-	end
-
-	local hideShowHotkey = ui.config:getHideShowHotkey()
-	if hideShowHotkey and hideShowHotkey ~= "" and hideShowHotkey ~= "NONE" then
-		ui.window:addHotKeyCallback(hideShowHotkey, ui.hotkeyCallback)
-	end
-
 	ui.eMessage.onKeyDown = function(_, key)
 		if key == "return" or key == "enter" then
 			ui:sendMessage()
@@ -241,7 +231,6 @@ function UI:new(config)
 	ui.lockUIPosition = ui.config:getLockUIPosition()
 	ui.inactiveMinutes = ui.config:getHideInactiveTimer() or 0
 	ui.lastHideTimer = ui.inactiveMinutes
-	ui.lastHotkey = ui.config:getHideShowHotkey()
 	ui.lastLockPosition = ui.lockUIPosition
 	ui.lastActivityTime = os.time()
 	ui.lastColorMode = ui.config:getColorMode()
@@ -253,6 +242,9 @@ function UI:new(config)
 	ui:readMode()
 
 	ui.window:addPositionCallback(function() ui:positionCallback() end)
+
+	local Hotkeys = require("twitch2dcs.hotkeys")
+	Hotkeys(ui)
 
 	ui._isWindowCreated = true
 	tracer:info("UI initialized.")
@@ -665,7 +657,6 @@ end
 
 function UI:checkSettingChanges()
 	local currentTimer = self.config:getHideInactiveTimer() or 0
-	local currentHotkey = self.config:getHideShowHotkey()
 	local currentLock = self.config:getLockUIPosition()
 	local currentViewerCount = self.config:getShowViewerCount()
 	local currentFontSize = self.config:getFontSize()
@@ -681,18 +672,6 @@ function UI:checkSettingChanges()
 		self.lastHideTimer = currentTimer
 		self.inactiveMinutes = currentTimer
 		self:resetInactivityTimer()
-	end
-
-	if currentHotkey ~= self.lastHotkey then
-		if self.lastHotkey and self.lastHotkey ~= "" and self.lastHotkey ~= "NONE" then
-			self.window:removeHotKeyCallback(self.lastHotkey, self.hotkeyCallback)
-		end
-
-		if currentHotkey and currentHotkey ~= "" and currentHotkey ~= "NONE" then
-			self.window:addHotKeyCallback(currentHotkey, self.hotkeyCallback)
-		end
-
-		self.lastHotkey = currentHotkey
 	end
 
 	if self.lastShowViewerCount == nil or currentViewerCount ~= self.lastShowViewerCount then
